@@ -1,6 +1,6 @@
 # Change baseurl before deploy
 baseurl      = "https://hezhengmin.github.io/my-blog/"
-languageCode = "zh-tw"
+locale       = "zh-tw"
 title        = "ZhengMing's Blog"
 
 # Theme i18n support
