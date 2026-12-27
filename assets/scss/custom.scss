@@ -1,3 +1,95 @@
 /*
     You can add your own custom styles here.
 */
+
+/*
+    貪吃蛇背景(腳本在 assets/js/snake-bg.js)
+    想換顏色或調整明顯程度,改這裡的變數就好。
+*/
+:root {
+    --snake-body: #3f9d5a;  // 蛇
+    --snake-food: #d93a3a;  // 蘋果
+    --snake-grid: rgba(0, 0, 0, 0.035);
+    --snake-opacity: 0.4;
+    --snake-card-background: rgba(255, 255, 255, 0.72); // 半透明卡片,數字越小蛇越透得出來
+    --snake-card-solid: var(--card-background);         // 主題原本的不透明卡片色,深淺色會自動跟著換
+
+    &[data-scheme="dark"] {
+        --snake-body: #7bc47f;
+        --snake-food: #ef5350;
+        --snake-grid: rgba(255, 255, 255, 0.025);
+        --snake-opacity: 0.45;
+        --snake-card-background: rgba(66, 66, 66, 0.75);
+    }
+
+    // 按空白鍵自己玩的時候:蛇變清楚、卡片更透明,才看得到蛇跑到哪裡
+    &.snake-playing {
+        --snake-opacity: 0.95;
+        --snake-card-background: rgba(255, 255, 255, 0.5);
+
+        &[data-scheme="dark"] {
+            --snake-card-background: rgba(66, 66, 66, 0.5);
+        }
+    }
+}
+
+.snake-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh; // 手機網址列收合時畫布大小不變,蛇才不會一直重來
+    opacity: var(--snake-opacity);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+// 手動模式的分數列
+.snake-hud {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1000;
+    transform: translateX(-50%);
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-family: var(--code-font-family);
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    width: max-content;
+    max-width: calc(100vw - 24px); // 窄畫面時換行,不要被螢幕邊緣切掉
+    text-align: center;
+    pointer-events: none;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+/*
+    只讓大面積的卡片變半透明,蛇經過後面時隱約看得到。
+    選單、對話框、頭像徽章這類浮在內容上的小元件不在此列,維持不透明。
+*/
+.article-list article,
+.article-list--compact,
+.article-list--tile article,
+.main-article,
+.section-card,
+.pagination,
+.widget-archive--list,
+.widget--toc,
+.tagCloud-tags,
+.search-form {
+    --card-background: var(--snake-card-background);
+}
+
+// 文章裡蓋在內容上面的小工具(複製程式碼按鈕、流程圖工具列)要還原成不透明,
+// 否則底下的程式碼會從按鈕透出來
+.copyCodeButton,
+.mermaid-toolbar {
+    --card-background: var(--snake-card-solid);
+}

@@ -1,0 +1,5 @@
+{{- /* 貪吃蛇背景:腳本在 assets/js/snake-bg.js,顏色在 assets/scss/custom.scss。刪掉這個檔案的內容即可關閉。 */ -}}
+{{- with resources.Get "js/snake-bg.js" -}}
+    {{- $snake := . | minify | fingerprint -}}
+    <script src="{{ $snake.RelPermalink }}" defer></script>
+{{- end -}}
